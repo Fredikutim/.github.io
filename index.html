@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fredi Susanto — Motivasi, Teknologi &amp; Otomasi</title>
+<meta name="description" content="Halaman resmi Fredi Susanto: motivasi, teknologi, dan otomasi. Ebook Otomasi untuk Pemula, blog, artikel tutorial, dan video Git dan GitHub dari nol.">
+<style>
+  :root{
+    --bg:#0b1220; --bg-2:#0f1a2e; --card:#13213a; --card-2:#16263f;
+    --line:rgba(96,165,250,.22); --text:#f1f5f9; --muted:#a8b8cc;
+    --orange:#f97316; --orange-2:#fb923c; --blue:#2563eb; --blue-2:#38bdf8;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(37,99,235,.35), transparent 60%),
+      radial-gradient(700px 420px at -10% 20%, rgba(249,115,22,.22), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg-2) 55%,var(--bg));
+    color:var(--text); line-height:1.65; min-height:100vh;
+  }
+  a{color:var(--blue-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+  .brand .mark{
+    width:42px;height:42px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--orange),var(--blue));
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:900;color:#fff;
+  }
+  .nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+  .nav nav a{color:var(--muted)}
+  .nav nav a:hover{color:var(--text);text-decoration:none}
+  .hero{padding:44px 0 30px}
+  .eyebrow{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+    color:var(--orange-2);border:1px solid rgba(249,115,22,.45);
+    padding:6px 14px;border-radius:999px;margin-bottom:20px;background:rgba(249,115,22,.08);
+  }
+  h1{font-size:clamp(32px,6vw,54px);line-height:1.15;font-weight:900;max-width:760px}
+  h1 .grad{background:linear-gradient(90deg,var(--orange-2),var(--blue-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin-top:18px;font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:680px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:16px;
+    transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{text-decoration:none;transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(90deg,var(--orange),#ea580c);color:#fff;
+    box-shadow:0 10px 26px rgba(249,115,22,.35)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(19,33,58,.6)}
+  .btn-ghost:hover{border-color:var(--blue-2)}
+  section{padding:34px 0}
+  h2{font-size:clamp(24px,4vw,32px);font-weight:800;margin-bottom:8px}
+  .sub{color:var(--muted);max-width:680px;margin-bottom:26px}
+  .accent{color:var(--orange-2)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card .icon{font-size:26px;margin-bottom:12px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .ebook{display:grid;grid-template-columns:250px 1fr;gap:34px;align-items:center;
+    background:linear-gradient(135deg,rgba(249,115,22,.12),rgba(37,99,235,.14));
+    border:1px solid var(--line);border-radius:24px;padding:34px}
+  .cover{aspect-ratio:2/3;border-radius:14px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(320px 200px at 80% 0%, rgba(56,189,248,.55), transparent 60%),
+      radial-gradient(280px 220px at 0% 100%, rgba(249,115,22,.65), transparent 60%),
+      linear-gradient(160deg,#12264a,#0b1220);
+    border:1px solid rgba(251,146,60,.5);box-shadow:0 24px 48px rgba(0,0,0,.5);
+    display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+  .cover .kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--orange-2);font-weight:800}
+  .cover .title{font-size:27px;font-weight:900;line-height:1.2;margin-top:10px}
+  .cover .subtitle{font-size:14px;color:#cbd5e1;margin-top:10px;line-height:1.5}
+  .cover .author{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#e2e8f0;font-weight:700}
+  .cover .gear{position:absolute;right:-18px;bottom:44px;font-size:96px;opacity:.16;line-height:1}
+  .ebook h3{font-size:clamp(22px,3.6vw,30px);line-height:1.3;margin-bottom:12px}
+  .ebook p{color:var(--muted);margin-bottom:14px}
+  .ebook ul{list-style:none;margin:0 0 20px}
+  .ebook li{padding-left:28px;position:relative;color:#dbe7f5;margin-bottom:8px;font-size:15.5px}
+  .ebook li::before{content:"✓";position:absolute;left:0;color:var(--orange-2);font-weight:900}
+  .price-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .price{font-size:30px;font-weight:900;color:var(--orange-2)}
+  .price-note{color:var(--muted);font-size:14px}
+  .link-card{display:flex;flex-direction:column;gap:10px}
+  .link-card .tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:1.5px;
+    text-transform:uppercase;color:var(--blue-2);border:1px solid rgba(56,189,248,.4);
+    padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.08)}
+  .link-card .tag.orange{color:var(--orange-2);border-color:rgba(249,115,22,.45);background:rgba(249,115,22,.08)}
+  .link-card a.more{font-weight:700;margin-top:auto;padding-top:8px}
+  .quote{border-left:4px solid var(--orange);padding:6px 0 6px 22px;
+    font-size:clamp(18px,3vw,22px);font-weight:600;line-height:1.55;max-width:780px}
+  .quote span{color:var(--muted);font-size:15px;font-weight:400;display:block;margin-top:10px}
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:20px}
+  footer .disclosure{color:var(--muted);font-size:13.5px;max-width:820px;margin-bottom:14px}
+  footer .copy{color:#7d90aa;font-size:13.5px}
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr}
+    .ebook{grid-template-columns:1fr;padding:26px}
+    .cover{max-width:240px;margin:0 auto;width:100%}
+    .hero{padding-top:28px}
+    .nav nav{gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="mark">F</span> Fredi Susanto</div>
+    <nav>
+      <a href="#tentang">Tentang</a>
+      <a href="#ebook">Ebook</a>
+      <a href="#blog">Blog &amp; Video</a>
+      <a href="https://fredisusanto-otomasi.blogspot.com/" target="_blank" rel="noopener">Kunjungi Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Motivasi · Teknologi · Otomasi</span>
+    <h1>Mulai dari satu proses kecil, <span class="grad">tumbuh jadi kebiasaan besar.</span></h1>
+    <p class="lead">
+      Halo, saya <strong>Fredi Susanto</strong>. Saya menulis dan membuat tutorial tentang motivasi,
+      teknologi, dan otomasi untuk pemula — dari pengalaman nyata belajar dan membangun proyek digital
+      langkah demi langkah, tanpa bahasa yang rumit.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#ebook">Lihat Ebook Saya</a>
+      <a class="btn btn-ghost" href="https://fredisusanto-otomasi.blogspot.com/" target="_blank" rel="noopener">Baca Blog</a>
+    </div>
+  </section>
+
+  <section id="tentang">
+    <h2>Tiga hal yang saya <span class="accent">tekuni</span></h2>
+    <p class="sub">Semua konten di halaman ini, blog, dan video saya berputar pada tiga tema yang saling menguatkan.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🔥</div>
+        <h3>Motivasi</h3>
+        <p>Semangat untuk terus belajar dan bertumbuh, ditulis dari perjalanan pribadi — bukan sekadar kata-kata manis, melainkan kebiasaan kecil yang bisa dijalani setiap hari.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💻</div>
+        <h3>Teknologi</h3>
+        <p>Tutorial teknologi untuk pemula, termasuk Git dan GitHub dari nol sampai web online, dijelaskan dengan satu proyek kecil yang sama dari awal sampai akhir.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚙️</div>
+        <h3>Otomasi</h3>
+        <p>Cara mengotomatiskan pekerjaan berulang dengan alat gratis seperti Google Apps Script dan Google Drive, dimulai dari satu proses kecil yang paling sering Anda ulang.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ebook">
+    <div class="ebook">
+      <div class="cover" aria-hidden="true">
+        <div>
+          <div class="kicker">Panduan Praktis</div>
+          <div class="title">Otomasi untuk Pemula</div>
+          <div class="subtitle">Mulai dari Satu Proses Kecil yang Berulang</div>
+        </div>
+        <div class="gear">⚙</div>
+        <div class="author">Fredi Susanto</div>
+      </div>
+      <div>
+        <h3>Ebook: Otomasi untuk Pemula</h3>
+        <p>
+          Panduan praktis berbahasa Indonesia untuk Anda yang ingin berhenti mengerjakan hal yang sama
+          berulang-ulang. Ditulis dari pengalaman nyata, dengan contoh yang bisa langsung dipraktikkan.
+        </p>
+        <ul>
+          <li>Memilih proses pertama yang paling layak diotomatiskan</li>
+          <li>Memetakan alur manual sebelum menyentuh kode</li>
+          <li>Google Apps Script dan Google Drive dengan contoh kode</li>
+          <li>Otomasi konten, keamanan kredensial, jadwal, dan pemantauan</li>
+          <li>Rencana praktik 30 hari, selangkah demi selangkah</li>
+        </ul>
+        <div class="price-row">
+          <span class="price">Rp49.000</span>
+          <span class="price-note">Tersedia di Google Play Books</span>
+        </div>
+        <p style="margin-top:16px;font-size:14.5px">
+          Cari judul <strong>“Otomasi untuk Pemula: Mulai dari Satu Proses Kecil yang Berulang”</strong>
+          di aplikasi Google Play Books untuk membaca dan membelinya.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <h2>Baca &amp; tonton <span class="accent">gratis</span></h2>
+    <p class="sub">Artikel dan video tutorial saya terbuka untuk siapa saja yang sedang belajar.</p>
+    <div class="grid">
+      <div class="card link-card">
+        <span class="tag">Blog</span>
+        <h3>Motivasi, Teknologi &amp; Otomasi</h3>
+        <p>Blog utama saya berisi artikel orisinal tentang motivasi, teknologi, tutorial, dan otomasi untuk pemula.</p>
+        <a class="more" href="https://fredisusanto-otomasi.blogspot.com/" target="_blank" rel="noopener">Kunjungi blog →</a>
+      </div>
+      <div class="card link-card">
+        <span class="tag orange">Artikel Tutorial</span>
+        <h3>Belajar Git dan GitHub dari Nol</h3>
+        <p>Pengalaman saya menerbitkan web pertama: dari folder berantakan, commit, push, sampai web online dengan GitHub Pages.</p>
+        <a class="more" href="https://fredisusanto-otomasi.blogspot.com/2026/12/belajar-git-dan-github-dari-nol.html" target="_blank" rel="noopener">Baca artikelnya →</a>
+      </div>
+      <div class="card link-card">
+        <span class="tag">Video YouTube</span>
+        <h3>Git dan GitHub dari Nol: Satu Proyek Kecil sampai Web Online</h3>
+        <p>Versi video dari tutorial yang sama, bab demi bab, cocok diikuti sambil praktik.</p>
+        <a class="more" href="https://youtu.be/I1lA5Al1uIo" target="_blank" rel="noopener">Tonton videonya →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="quote">
+      “Bukan alat paling canggih yang mengubah pekerjaan kita, melainkan keberanian memulai
+      dari satu proses kecil yang berulang — lalu mengerjakannya dengan lebih cerdas.”
+      <span>— Fredi Susanto</span>
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disclosure">
+      <strong>Pengungkapan:</strong> halaman ini bersifat promosi untuk ebook, blog, dan video milik Fredi Susanto sendiri.
+      Tautan di halaman ini dapat bersifat promosi. Harga ebook dapat berubah mengikuti ketentuan Google Play Books.
+      Konten di halaman ini adalah bahan belajar dan motivasi, bukan janji penghasilan atau keuntungan dalam bentuk apa pun;
+      hasil setiap orang bergantung pada usaha dan keadaannya masing-masing.
+    </p>
+    <p class="copy">© 2026 Fredi Susanto — Motivasi, Teknologi &amp; Otomasi.</p>
+  </div>
+</footer>
+
+</body>
+</html>
